@@ -460,7 +460,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 140M
+          memory: 120M
     restart: unless-stopped
     ports:
       - "${PAYMENT_PORT}"
@@ -469,6 +469,12 @@ services:
       - PAYMENT_PORT
       - FLAGD_HOST
       - FLAGD_PORT
+      - DB_HOST
+      - DB_PORT
+      - DB_NAME
+      - DB_USER
+      - DB_PASSWORD
+      - DB_MAX_CONNECTIONS
       - OTEL_EXPORTER_OTLP_ENDPOINT
       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=critical
